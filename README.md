@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: Google ADK-Python Skill ID Path Traversal / GCS Blob Validation
+* **Project:** Google ADK for Python (`google/adk-python`)
+* **Vulnerability:** Path Traversal / Arbitrary File Access via GCS Blob Lookups
+* **Official Advisory:** [Pull Request #6689](https://github.com/google/adk-python/pull/6689)
+* **Impact:** Identified a path traversal vulnerability in skill asset retrieval where `skill_id` path segments were utilized directly without sufficient sanitization or validation prior to constructing Google Cloud Storage (GCS) blob URIs. This flaw could allow an attacker to supply manipulated path parameters to traverse directories, access unauthorized bucket objects, or read arbitrary files stored within cloud infrastructure.
+
 ### 🚀 Notable Security Discovery: Google ADK-Java Session Ownership Authorization Flaw
 * **Project:** Google ADK for Java (`google/adk-java`)
 * **Vulnerability:** Missing Authorization / Insecure Direct Object Reference (IDOR) / Session Takeover
