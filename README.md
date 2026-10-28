@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: TensorFlow DecodeCompressed Unbounded Memory Allocation / OOM Hardening
+- **Project:** TensorFlow (`tensorflow/tensorflow`)
+- **Vulnerability:** Unbounded Memory Allocation / Out-of-Memory (OOM) Denial-of-Service (DoS)
+- **Official Advisory:** [Pull Request #123846](https://github.com/tensorflow/tensorflow/pull/123846)
+- **Impact:** Identified an unconstrained resource allocation vulnerability in TensorFlow's `DecodeCompressed` operation. Processing specially crafted compressed input streams (such as GZIP payloads) without strict size boundaries or proper buffer management allowed malicious inputs to trigger excessive memory allocations, resulting in Out-Of-Memory (OOM) crashes and system Denial-of-Service. Hardened in PR #123846 by standardizing decompression size limit constants, ensuring immediate buffer freeing upon error conditions, and adding rigorous GZIP validation acceptance tests.
+
 ### 🚀 Notable Security Discovery: Google ADK-Python Skill ID Path Traversal / GCS Blob Validation
 * **Project:** Google ADK for Python (`google/adk-python`)
 * **Vulnerability:** Path Traversal / Arbitrary File Access via GCS Blob Lookups
