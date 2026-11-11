@@ -99,6 +99,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [PR #887](https://github.com/google/adk-js/pull/887)
 * **Impact:** Identified a sandboxing flaw in `ContainerCodeExecutor` where a single Docker container was reused across every session served by a long-lived agent instance instead of being isolated per session. This allowed files, environment variables, and background processes from one session to leak into a completely unrelated session's code execution. Fixed by introducing per-session container tracking keyed on `(appName, userId, session.id)`, restoring full isolation between sessions.
 
+### 🚀 Notable Security Discovery: FFmpeg Vulkan Staging Buffer Heap-Buffer-Overflow / Out-of-Bounds Copy
+- **Project:** FFmpeg (`FFmpeg/FFmpeg`)
+- **Vulnerability:** Heap Buffer Overflow (Read/Write) via Staging Buffer Copy
+- **Official Advisory:** [Pull Request #25249](https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/25249)
+- **Impact:** Identified an out-of-bounds heap buffer overflow in FFmpeg's Vulkan hardware context (`avutil/hwcontext_vulkan`) during frame staging buffer transfers (`copy_buffer_data()`). Because operations copied `FFABS(linesize)` bytes per row without verifying whether the final row extended to the full linesize, upload operations triggered heap-buffer-overflow reads and download operations triggered heap-buffer-overflow writes past the end of the frame buffer. Fixed in PR #25249 by ensuring only the exact bytes of the visible rows are copied.
+
 ### 🚀 Notable Security Discovery: FFmpeg MOV Demuxer `iinf`/`infe` Size Validation
 * **Project:** FFmpeg (`FFmpeg/FFmpeg`)
 * **Vulnerability:** Defense-in-Depth Size Budget Validation / Input Bounds Check
