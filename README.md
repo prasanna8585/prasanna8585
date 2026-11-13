@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: Google API Go Client ES256 Signature Length Denial-of-Service
+- **Project:** Google API Go Client (`googleapis/google-api-go-client`)
+- **Vulnerability:** Unchecked Signature Length / Panic-based Denial-of-Service (DoS)
+- **Official Advisory:** [Pull Request #3668](https://github.com/googleapis/google-api-go-client/pull/3668)
+- **Impact:** Identified a denial-of-service vulnerability in JSON Web Token (JWT) validation logic where unvalidated ES256 signature lengths in `idtoken.Validate` could trigger runtime panics or fatal indexing errors when processing malformed or crafted signature payloads. Fixed in PR #3668 by enforcing strict byte-length validations on signature inputs prior to cryptographic verification, preventing potential service disruptions.
+
 ### 🚀 Notable Security Discovery: TensorFlow DecodeCompressed Unbounded Memory Allocation / OOM Hardening
 - **Project:** TensorFlow (`tensorflow/tensorflow`)
 - **Vulnerability:** Unbounded Memory Allocation / Out-of-Memory (OOM) Denial-of-Service (DoS)
