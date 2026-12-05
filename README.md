@@ -69,6 +69,13 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: nsjail nstun Unconfigured IP Family Packet Rejection Flaw
+- **Project:** nsjail (`google/nsjail`)
+- **Vulnerability:** Improper Input Validation / Unconfigured Protocol Family Packet Handling
+- **Official Advisory:** [Pull Request #410](https://github.com/google/nsjail/pull/410)
+- **Impact:** Identified a flaw in `nstun` where packets belonging to unconfigured IP address families were not explicitly rejected during network isolation handling. This could allow unexpected or unconfigured IP family traffic to bypass intended address-family boundaries or trigger unintended routing/parsing behavior within isolated network environments. Fixed in PR #410 by rejecting packets for unconfigured IP families.
+
+
 ### 🚀 Notable Security Discovery: Google API Go Client ES256 Signature Length Denial-of-Service
 - **Project:** Google API Go Client (`googleapis/google-api-go-client`)
 - **Vulnerability:** Unchecked Signature Length / Panic-based Denial-of-Service (DoS)
