@@ -391,10 +391,6 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
   <img src="https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kali-linux&logoColor=white" />
 </p>
 
----
-
-### 📫 Let's Connect
-* **LinkedIn:** [Prasanna Dabi](https://www.linkedin.com/in/prasanna-dabi-27b6a513a/)
 
 ---
 *"Securing the cloud, one exploit at a time."*
