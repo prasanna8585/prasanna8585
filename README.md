@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: Dojo Prototype Mutation via Unfiltered `__proto__` Assignments
+- **Project:** Dojo Toolkit (`dojo/dojo`)
+- **Vulnerability:** Prototype Pollution / Unchecked `__proto__` Key Assignment
+- **Official Advisory:** [Pull Request #479](https://github.com/dojo/dojo/pull/479)
+- **Impact:** Identified three code paths in Dojo that copied own keys into newly created objects via `obj[key] = value` without filtering `__proto__`, allowing `JSON.parse` payloads containing `__proto__` to replace or alter the target object's prototype chain rather than assigning an own property. Affected `dojo/promise/all` (inheriting properties that bypass `Object.keys`/`hasOwnProperty` checks and surface in `for...in` consumers such as `domAttr.set`), `dojo/router/RouterBase` (dropping `RouterBase.prototype` and breaking `instanceof RouterBase` / `register`), and `dojo/dom-form` `setValue()` (causing multi-select fields named `__proto__` to inherit from an array). Fixed in PR #479 by skipping `__proto__` across all three paths with regression tests.
+
 ### 🚀 Notable Security Discovery: nsjail nstun Unconfigured IP Family Packet Rejection Flaw
 - **Project:** nsjail (`google/nsjail`)
 - **Vulnerability:** Improper Input Validation / Unconfigured Protocol Family Packet Handling
