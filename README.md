@@ -73,7 +73,8 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 - **Project:** Dojo Toolkit (`dojo/dojo`)
 - **Vulnerability:** Prototype Pollution / Unchecked `__proto__` Key Assignment
 - **Official Advisory:** [Pull Request #479](https://github.com/dojo/dojo/pull/479)
-- **Impact:** Identified three code paths in Dojo that copied own keys into newly created objects via `obj[key] = value` without filtering `__proto__`, allowing `JSON.parse` payloads containing `__proto__` to replace or alter the target object's prototype chain rather than assigning an own property. Affected `dojo/promise/all` (inheriting properties that bypass `Object.keys`/`hasOwnProperty` checks and surface in `for...in` consumers such as `domAttr.set`), `dojo/router/RouterBase` (dropping `RouterBase.prototype` and breaking `instanceof RouterBase` / `register`), and `dojo/dom-form` `setValue()` (causing multi-select fields named `__proto__` to inherit from an array). Fixed in PR #479 by skipping `__proto__` across all three paths with regression tests.
+- **Impact:** Copying parsed `__proto__` keys into fresh objects via `obj[key] = value` in `dojo/promise/all`, `RouterBase`, and `dom-form` altered target prototypes instead of setting own properties—enabling inherited attribute/property injection (e.g., `for...in` / `domAttr.set`), prototype loss, and array inheritance. Patched in PR #479 by skipping `__proto__`.
+
 
 ### 🚀 Notable Security Discovery: nsjail nstun Unconfigured IP Family Packet Rejection Flaw
 - **Project:** nsjail (`google/nsjail`)
