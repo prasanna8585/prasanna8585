@@ -69,12 +69,23 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: SQLite `concat_ws()` Uninitialized Heap Read
+- **Project:** SQLite (`sqlite/sqlite`)
+- **Vulnerability:** Uninitialized Heap Memory Disclosure (UTF-16 BLOB Separator)
+- **Official Advisory:** [SQLite Forum Post](https://sqlite.org/forum/forumpost/7fda32b56355f54e55b735766031d1eae36fd0fdedebe15a1508cc39b1884925) · [Fix 74962f1a24](https://sqlite.org/src/info/74962f1a24)
+- **Impact:** In `concatwsFunc()`, calling `sqlite3_value_bytes()` before `sqlite3_value_text()` on a UTF-16 BLOB separator caused `concatFuncCore()` to copy pre-conversion byte counts from the translated UTF-8 buffer, leaking uninitialized heap bytes into query results.
+
+### 🚀 Notable Security Discovery: SQLite `CAST()` `MEM_FromBind` Contract Bypass
+- **Project:** SQLite (`sqlite/sqlite`)
+- **Vulnerability:** API Contract Bypass / Stale `MEM_FromBind` Flag in `CAST()`
+- **Official Advisory:** [SQLite Forum Post](https://sqlite.org/forum/forumpost/7fda32b56355f54e55b735766031d1eae36fd0fdedebe15a1508cc39b1884925) · [Fix c0fc81d85b](https://sqlite.org/src/info/c0fc81d85b)
+- **Impact:** Manual flag-clearing branches in `sqlite3VdbeMemCast()` (BLOB and TEXT affinity paths) omitted `MEM_FromBind`, allowing `CAST(?1 AS TEXT)` and `CAST(?1 AS BLOB)` to retain `sqlite3_value_frombind() == 1` and satisfy `fts3_tokenizer()`'s bound-parameter check.
+
 ### 🚀 Notable Security Discovery: Dijit Editor XSS via `_djrealurl` Attribute Handling
 - **Project:** Dojo Dijit (`dojo/dijit`)
 - **Vulnerability:** Cross-Site Scripting (XSS) / Unsafe HTML String Construction
 - **Official Advisory:** [Commit e2f3576](https://github.com/dojo/dijit/commit/e2f357643a13576b91518912df60207711e9f267) (GHSA-xhrc-h44p-c4m4)
 - **Impact:** Embedding `_djrealurl` inside HTML strings in the Dijit Editor allowed crafted values to break out of markup and trigger XSS. Patched by assigning `_djrealurl` directly on DOM nodes instead of string interpolation.
-
 
 ### 🚀 Notable Security Discovery: Dojo Prototype Mutation via Unfiltered `__proto__` Assignments
 - **Project:** Dojo Toolkit (`dojo/dojo`)
