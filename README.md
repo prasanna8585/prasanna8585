@@ -5,7 +5,7 @@
 Specializing in cloud infrastructure hardening and advanced threat detection.
 
 
-<img src="https://gitranks.com/api/badge/v2/prasanna8585?ranking=c&context=global&type=percentile&meta=none&label=Contributor+Rank&cornerStyle=rounded&labelBgColor=%235c5c5c&valueBgColor=%237c3aed" />
+<img src="https://gitranks.com/api/badge/v2/prasanna8585?ranking=c&context=global&type=percentile&meta=none&label=Contributor+Rank&cornerStyle=rounded&labelBgColor=%235c5c5c&valueBgColor=%237c3aed" /> [![prasanna8585 on GitRanks: gitranks Elite](https://gitranks.com/badge/user/prasanna8585/tier.svg?by=contributions&scheme=tier&logo=0)](https://gitranks.com/profile/prasanna8585)
 
 ---
 
