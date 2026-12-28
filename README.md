@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: Dijit Editor Script Execution on Content Handling
+- **Project:** Dojo Dijit (`dojo/dijit`)
+- **Vulnerability:** Cross-Site Scripting (XSS) / Unintended Script Execution in RichText Editor
+- **Official Advisory:** [Pull Request #232](https://github.com/dojo/dijit/pull/232)
+- **Impact:** Addressed a flaw in `editor/RichText.js` where scripts contained within editor content could execute during teardown/close handling; proposed refactoring content-discard behavior into the `close()` flow.
+
 ### 🚀 Notable Security Discovery: SQLite `concat_ws()` Uninitialized Heap Read
 - **Project:** SQLite (`sqlite/sqlite`)
 - **Vulnerability:** Uninitialized Heap Memory Disclosure (UTF-16 BLOB Separator)
