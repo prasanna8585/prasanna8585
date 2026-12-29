@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: DojoX Preview & HTML Format Script Execution
+- **Project:** DojoX (`dojo/dojox`)
+- **Vulnerability:** Cross-Site Scripting (XSS) / Unintended Script Execution in HTML Formatting
+- **Official Advisory:** [Pull Request #363](https://github.com/dojo/dojox/pull/363)
+- **Impact:** Prevented `Preview` and `html/format` utilities from executing scripts embedded inside HTML content, reducing client-side script execution risk during rendering/formatting.
+
 ### 🚀 Notable Security Discovery: Dijit Editor Script Execution on Content Handling
 - **Project:** Dojo Dijit (`dojo/dijit`)
 - **Vulnerability:** Cross-Site Scripting (XSS) / Unintended Script Execution in RichText Editor
