@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: c-ares Post-Handshake Message Limit Enforcement
+- **Project:** c-ares (`c-ares/c-ares`)
+- **Vulnerability:** Resource Exhaustion / Unbounded Post-Handshake TLS Messages (Denial of Service)
+- **Official Advisory:** [Pull Request #1700](https://github.com/c-ares/c-ares/pull/1700)
+- **Impact:** Addressed a post-handshake message limit issue by tracking the limit on connection state rather than per read call—preventing servers from keeping TLS connections alive indefinitely across both OpenSSL and Schannel backends.
+
 ### 🚀 Notable Security Discovery: c-ares `ARES_FLAG_NOENV` TLS Certificate Environment Handling
 - **Project:** c-ares (`c-ares/c-ares`)
 - **Vulnerability:** Environment Trust-Store Configuration / TLS Verification Impact
