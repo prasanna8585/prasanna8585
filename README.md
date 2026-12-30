@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: FFmpeg Filter Integer Overflow Protection (`deband`, `edgedetect`, `pullup`)
+- **Project:** FFmpeg (`FFmpeg/FFmpeg`)
+- **Vulnerability:** Integer Overflow / Arithmetic Bounds Safety in Video Filters
+- **Official Advisory:** [Pull Request #26936](https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26936)
+- **Impact:** Hardened arithmetic handling in FFmpeg's `deband`, `edgedetect`, and `pullup` filters to guard against integer overflows during filter processing (pending `Signed-off-by` trailer for merge).
+
 ### 🚀 Notable Security Discovery: DojoX Preview & HTML Format Script Execution
 - **Project:** DojoX (`dojo/dojox`)
 - **Vulnerability:** Cross-Site Scripting (XSS) / Unintended Script Execution in HTML Formatting
