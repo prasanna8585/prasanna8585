@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: c-ares `ARES_FLAG_NOENV` TLS Certificate Environment Handling
+- **Project:** c-ares (`c-ares/c-ares`)
+- **Vulnerability:** Environment Trust-Store Configuration / TLS Verification Impact
+- **Official Advisory:** [Pull Request #1697](https://github.com/c-ares/c-ares/pull/1697)
+- **Impact:** Addressed `ARES_FLAG_NOENV` ignoring `SSL_CERT_FILE` and `SSL_CERT_DIR` during TLS setup, including OpenSSL 3.6/4.1 compatibility checks and documentation updates (`FEATURES.md`, `ares_init_options.3`) warning that strict DNS-over-TLS verification can fail on platforms (such as iOS) lacking default system trust anchors.
+
 ### 🚀 Notable Security Discovery: FFmpeg Filter Integer Overflow Protection (`deband`, `edgedetect`, `pullup`)
 - **Project:** FFmpeg (`FFmpeg/FFmpeg`)
 - **Vulnerability:** Integer Overflow / Arithmetic Bounds Safety in Video Filters
