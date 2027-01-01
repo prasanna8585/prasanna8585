@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: DojoX XMPP XML Injection
+- **Project:** DojoX (`dojo/dojox`, `dojox/xmpp`)
+- **Vulnerability:** XML Injection (CWE-91) · High (CVSS 3.1: 7.3)
+- **Official Advisory:** [Fix Commit b3aa8ac](https://github.com/dojo/dojox/commit/b3aa8ac347bbd2c7e5e6443ef4705c2300db5d9e)
+- **Impact:** Unencoded text from incoming chat messages in `dojox/xmpp` (affecting 1.2.0–1.17.3; patched on `master` on January 1, 2027) could inject XML commands into a victim's reply, enabling impersonation, roster/contact-list changes, or account takeover on servers supporting password changes.
+
 ### 🚀 Notable Security Discovery: DojoX Non-Windows Cryptographic UUID Generation
 - **Project:** DojoX (`dojo/dojox`)
 - **Vulnerability:** Weak / Predictable Randomness in UUID Generation
