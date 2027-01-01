@@ -69,6 +69,24 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: DojoX Non-Windows Cryptographic UUID Generation
+- **Project:** DojoX (`dojo/dojox`)
+- **Vulnerability:** Weak / Predictable Randomness in UUID Generation
+- **Official Advisory:** [Pull Request #413](https://github.com/dojo/dojox/pull/413)
+- **Impact:** Updated UUID generation outside Windows to use platform cryptography rather than weaker PRNG sources, reducing collision and predictability risk in identifiers.
+
+### 🚀 Notable Security Discovery: DojoX Miller-Rabin Random Base Selection
+- **Project:** DojoX (`dojo/dojox`)
+- **Vulnerability:** Deterministic / Predictable Primality Testing Bases
+- **Official Advisory:** [Pull Request #414](https://github.com/dojo/dojox/pull/414)
+- **Impact:** Updated the Miller-Rabin primality test to use random bases, reducing bias and predictability in cryptographic parameter checks.
+
+### 🚀 Notable Security Discovery: DojoX HTML Injection Hardening (`ThumbnailController`, `FileUploader`, Drawing Text)
+- **Project:** DojoX (`dojo/dojox`)
+- **Vulnerability:** Cross-Site Scripting (XSS) / Unescaped HTML Injection
+- **Official Advisory:** [Pull Request #415](https://github.com/dojo/dojox/pull/415)
+- **Impact:** Prevented raw HTML text from being injected into the DOM across `ThumbnailController`, `FileUploader`, and drawing text rendering paths.
+
 ### 🚀 Notable Security Discovery: c-ares Pre-Handshake Data Cap
 - **Project:** c-ares (`c-ares/c-ares`)
 - **Vulnerability:** Unbounded Pre-Handshake Data / Resource Exhaustion (Denial of Service)
