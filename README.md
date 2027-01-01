@@ -69,9 +69,15 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: DojoX URL Encoding & Parameter Isolation (`XmlStore`, `AtomReadStore`, `RailsStore`)
+- **Project:** DojoX (`dojo/dojox`)
+- **Vulnerability:** URL Parameter Injection / Path Traversal via Unencoded IDs & Query Values
+- **Official Advisory:** [Pull Request #417](https://github.com/dojo/dojox/pull/417)
+- **Impact:** Hardened `XmlStore`, `AtomReadStore`, and `RailsStore` to keep IDs and query values confined to their intended URL components—preventing crafted inputs from altering request paths, query parameters, or target endpoints.
+
 ### 🚀 Notable Security Discovery: DojoX XMPP XML Injection
 - **Project:** DojoX (`dojo/dojox`, `dojox/xmpp`)
-- **Vulnerability:** XML Injection (CWE-91) · High (CVSS 3.1: 7.3)
+- **Vulnerability:** XML Injection (CWE-91) 
 - **Official Advisory:** [Fix Commit b3aa8ac](https://github.com/dojo/dojox/commit/b3aa8ac347bbd2c7e5e6443ef4705c2300db5d9e)
 - **Impact:** Unencoded text from incoming chat messages in `dojox/xmpp` could inject XML commands into a victim's reply, enabling impersonation, roster/contact-list changes, or account takeover on servers supporting password changes.
 
