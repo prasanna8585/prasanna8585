@@ -69,6 +69,12 @@ Specializing in cloud infrastructure hardening and advanced threat detection.
 * **Official Advisory:** [GHSA-pj9q-pv45-xq8g](https://github.com/project-oak/oak/security/advisories/GHSA-pj9q-pv45-xq8g)
 * **Impact:** Discovered an integer overflow in the `setup_high_allocator` function within the stage0 bootloader firmware. An untrusted host or hypervisor could supply a maliciously crafted E820 memory map entry to trigger silent memory aliasing during heap initialization, leading to enclave memory corruption.
 
+### 🚀 Notable Security Discovery: DojoX XIP Proxy Parameter Allowlisting (`io/proxy/xip`)
+- **Project:** DojoX (`dojo/dojox`)
+- **Vulnerability:** Untrusted Parameter Acceptance / Request Smuggling or Injection Surface
+- **Official Advisory:** [Pull Request #416](https://github.com/dojo/dojox/pull/416)
+- **Impact:** Restricted `io/proxy/xip` to accept only expected XIP parameters, reducing unexpected or attacker-controlled query/input handling in proxy requests.
+
 ### 🚀 Notable Security Discovery: DojoX URL Encoding & Parameter Isolation (`XmlStore`, `AtomReadStore`, `RailsStore`)
 - **Project:** DojoX (`dojo/dojox`)
 - **Vulnerability:** URL Parameter Injection / Path Traversal via Unencoded IDs & Query Values
